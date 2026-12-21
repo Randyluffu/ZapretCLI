@@ -40,7 +40,7 @@ jobs:
           $rsa=[Security.Cryptography.RSA]::Create()
           $rsa.FromXmlString('<RSAKeyValue><Modulus>yM80W1LHSpHv6+OhwvQoHyqdiWVvJRT7Enfc5B1BLG9YOKhcjN5zC27RM3K+ib6/nzHryS/+KjFWKrQtUSZ+kuywLJ50UhcmmP74LdvPFOVUt/Y7h4yrRjFcvGUTQ9bkQb5nZN9+j95PcyaZ/D98NrdTrIuftdK/phnCogOCgSZgTGNUQ7F4NyaBhBrcq3uzpP4pDQrq2vpjGxzrhTU6998Jp7a4ghNBBHUqegWv+m5WMdSEpz14DCZjEBwu4NW+vny4oQBpunCvZ34qvJA5mMYl7T8q7y/EK3Aj5j3mBBhGdycbUPFIdPJ8w5UXkqRfCR+qsya4kFClUxaWEDQYuuYFwG5P+ShNqSoKqt9ILG2Z87FXWI9bOfnXVh/nHFkoHAh14ZUDTjrdJu5cxLQKi2HLcJjvYJJx+Frzk7R9WYueS8faKD8jtUrIM1nXsgRnpT2110kQsf1j/zt717UjG9eaLYexnPIbLSDMMhiuKYomeUP7vOOlg1YwZ+sbehD1</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>')
           $payload=[Text.Encoding]::ASCII.GetBytes("ZapretCLI|$($m.version)|$($m.sha256)")
-          if(!$rsa.VerifyData($payload,[Convert]::FromBase64String($m.signature),'SHA256','Pkcs1')){throw 'Bad signature'}
+          if(!$rsa.VerifyData($payload,[Convert]::FromBase64String($m.signature),[Security.Cryptography.HashAlgorithmName]::SHA256,[Security.Cryptography.RSASignaturePadding]::Pkcs1)){throw 'Bad signature'}
           $tag='v'+$m.version
           $releases=Run-GitHub api "repos/$env:GH_REPO/releases?per_page=100"|ConvertFrom-Json
           if($releases|Where-Object {$_.tag_name -match '^v\d+\.\d+\.\d+\.\d+$' -and [version]$_.tag_name.Substring(1) -gt [version]$m.version}){throw 'Newer release exists'}
