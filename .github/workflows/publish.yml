@@ -46,7 +46,7 @@ jobs:
           if($releases|Where-Object {$_.tag_name -match '^v\d+\.\d+\.\d+\.\d+$' -and [version]$_.tag_name.Substring(1) -gt [version]$m.version}){throw 'Newer release exists'}
           $current=$releases|Where-Object tag_name -eq $tag
           if(!$current){
-            $notes="Windows x64 · $($m.version). Скачайте ZapretCLI.exe. Проверка обновлений и сводки состояния сети включены по умолчанию, их можно отключить в настройках. В этой редакции доступны фильтры zapret и личный VPN без клубных библиотек PsiphonBridge и WireInside. ThirdParty.zip содержит лицензии и исходные архивы сторонних компонентов. SHA-256 $($m.sha256)"
+            $notes="Windows x64 · $($m.version). Скачайте ZapretCLI.exe. Проверка обновлений и сводки состояния сети включены по умолчанию, их можно отключить в настройках. Включены фильтры zapret, резервные маршруты Psiphon и WireGuard, личный VPN и импорт серверов из подписок, JSON, Clash YAML и WireGuard .conf. ThirdParty.zip содержит лицензии и исходные архивы сторонних компонентов. SHA-256 $($m.sha256)"
             Run-GitHub release create $tag --target main --draft --title "ZapretCLI $($info.ProductVersion)" --notes $notes
           }
           if(!$current -or $current.draft){Run-GitHub release upload $tag @names --clobber}
