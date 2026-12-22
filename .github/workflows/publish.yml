@@ -46,7 +46,29 @@ jobs:
           if($releases|Where-Object {$_.tag_name -match '^v\d+\.\d+\.\d+\.\d+$' -and [version]$_.tag_name.Substring(1) -gt [version]$m.version}){throw 'Newer release exists'}
           $current=$releases|Where-Object tag_name -eq $tag
           if(!$current){
-            $notes="Windows x64 · $($m.version). Скачайте ZapretCLI.exe. Проверка обновлений и сводки состояния сети включены по умолчанию, их можно отключить в настройках. Включены фильтры zapret, резервные маршруты Psiphon и WireGuard, личный VPN и импорт серверов из подписок, JSON, Clash YAML и WireGuard .conf. ThirdParty.zip содержит лицензии и исходные архивы сторонних компонентов. SHA-256 $($m.sha256)"
+            function New-Notes($tag,$description){
+             @(
+                "## [Скачать ZapretCLI.exe для Windows x64](https://github.com/Randyluffu/ZapretCLI/releases/download/$tag/ZapretCLI.exe)"
+                ''
+                'Скачайте один файл и запустите его от имени администратора. Распаковывать архивы не нужно.'
+                ''
+                $description
+                ''
+                'Автообновления и отправка сводок о работе сети включены по умолчанию. Оба параметра можно отключить в настройках.'
+                ''
+                '<details><summary>Для чего нужны остальные файлы?</summary>'
+                ''
+                'Клиент сам загружает `public-update.json` для проверки обновлений. В `ThirdParty.zip` собраны лицензии и исходные архивы сторонних компонентов. Архивы Source code GitHub формирует автоматически.'
+                ''
+                '</details>'
+             ) -join "`n"
+            }
+            $description=if($info.ProductVersion -eq '1.6.0'){
+              "### Что нового`n`n- На вкладке VPN появились схема маршрута, флаги и фильтр «С ответом».`n- Автоподбор перепроверяет следующие серверы, если лидеры нестабильны. Тайм-аут в режиме «Авто» меняется по ходу проверки.`n- Добавлен импорт AnyTLS и SOCKS4/4a. Рамку окна обвивают новые побеги."
+            }else{
+              'Выберите профиль в «Обзоре» или добавьте личную подписку на вкладке VPN. Открыть справку можно клавишей F1.'
+            }
+            $notes=New-Notes $tag $description
             Run-GitHub release create $tag --target main --draft --title "ZapretCLI $($info.ProductVersion)" --notes $notes
           }
           if(!$current -or $current.draft){Run-GitHub release upload $tag @names --clobber}
