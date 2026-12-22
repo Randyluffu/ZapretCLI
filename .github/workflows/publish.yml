@@ -1,4 +1,4 @@
-name: Publish verified Windows build
+name: Vesperythe for Windows
 on:
   push:
     branches: [signed-windows]
@@ -42,13 +42,15 @@ jobs:
           $payload=[Text.Encoding]::ASCII.GetBytes("ZapretCLI|$($m.version)|$($m.sha256)")
           if(!$rsa.VerifyData($payload,[Convert]::FromBase64String($m.signature),[Security.Cryptography.HashAlgorithmName]::SHA256,[Security.Cryptography.RSASignaturePadding]::Pkcs1)){throw 'Bad signature'}
           $tag='v'+$m.version
+          Copy-Item -LiteralPath ZapretCLI.exe -Destination Vesperythe.exe
+          $names += 'Vesperythe.exe'
           $releases=Run-GitHub api "repos/$env:GH_REPO/releases?per_page=100"|ConvertFrom-Json
           if($releases|Where-Object {$_.tag_name -match '^v\d+\.\d+\.\d+\.\d+$' -and [version]$_.tag_name.Substring(1) -gt [version]$m.version}){throw 'Newer release exists'}
           $current=$releases|Where-Object tag_name -eq $tag
           if(!$current){
             function New-Notes($tag,$description){
              @(
-                "## [Скачать ZapretCLI.exe для Windows x64](https://github.com/Randyluffu/ZapretCLI/releases/download/$tag/ZapretCLI.exe)"
+                "## [Скачать Vesperythe.exe для Windows x64](https://github.com/Randyluffu/ZapretCLI/releases/download/$tag/Vesperythe.exe)"
                 ''
                 'Скачайте один файл и запустите его от имени администратора. Распаковывать архивы не нужно.'
                 ''
@@ -63,7 +65,9 @@ jobs:
                 '</details>'
              ) -join "`n"
             }
-            $description=if($info.ProductVersion -eq '1.6.4'){
+            $description=if($info.ProductVersion -eq '1.7.0'){
+              "### Что нового`n`n- Новое имя — Vesperythe. Настройки и подписки сохраняются.`n- Гибридный режим даёт приложениям локальный HTTP и SOCKS5 с временным паролем, пока обычный профиль работает.`n- Ускорен возврат с медленного резервного маршрута для видео. В интерфейсе обновлены подсказки и оформление."
+            }elseif($info.ProductVersion -eq '1.6.4'){
               "### Что нового`n`n- Проверка Gemini и распознавание запросов входа при HTTP 200. Результат проверки страницы не подтверждает доступ к аккаунту.`n- Быстрее перепроверяем краткие обрывы и реже повторяем запросы при долгом сбое.`n- Во вкладке VPN появились сводка ответов, медиана и график задержек. Автоподбор перепроверяет до четырёх лидеров одновременно."
             }elseif($info.ProductVersion -eq '1.6.3'){
               "### Что нового`n`n- Прямые ссылки VMess с UUID и адресом сервера дополняют импорт Base64.`n- Добавлен HTTPUpgrade для VLESS, VMess и Trojan в ссылках и JSON.`n- Подписки Shadowsocks SIP008 версии 1 загружаются из ссылки или файла. Узлы с внешними плагинами пропускаются.`n- Сохранены ускоренная проверка серверов, контроль внешнего IPv4 и диагностика повторных подключений UDP из 1.6.2."
@@ -77,7 +81,7 @@ jobs:
               'Выберите профиль в «Обзоре» или добавьте личную подписку на вкладке VPN. Открыть справку можно клавишей F1.'
             }
             $notes=New-Notes $tag $description
-            Run-GitHub release create $tag --target main --draft --title "ZapretCLI $($info.ProductVersion)" --notes $notes
+            Run-GitHub release create $tag --target main --draft --title "Vesperythe $($info.ProductVersion)" --notes $notes
           }
           if(!$current -or $current.draft){Run-GitHub release upload $tag @names --clobber}
           $assets=(Run-GitHub api "repos/$env:GH_REPO/releases?per_page=100" |ConvertFrom-Json)|Where-Object tag_name -eq $tag
