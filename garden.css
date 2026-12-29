@@ -22,4 +22,13 @@ textarea:focus,button:focus-visible{outline:2px solid #f5c990;outline-offset:3px
 button{border:none;margin-top:16px;padding:14px;background:var(--mint);color:#15292b;font-weight:650;cursor:pointer}
 button:disabled{background:#283542;color:#a0b0bb;cursor:default}
 footer{padding:20px 6px;font-size:13px;color:#b1bfcb}
+time{border:1px solid #335953;background:#18333194;letter-spacing:0;border-radius:20px;padding:4px 11px;font-size:15px}
+time[data-urgent=true]{color:#ffd39d;background:#432d27;border-color:#946953}
+#status[data-phase=sending]::after{content:"";display:block;height:4px;border-radius:4px;margin-top:22px;background:linear-gradient(90deg,#314a4e 20%,#9ae3c8 45%,#f5c990 52%,#314a4e 80%) 0 0/250% 100%;animation:waiting 1.8s ease-in-out infinite alternate}
+@keyframes waiting{to{background-position:100% 0}}
+#status[data-phase=received]{color:#a7e6c6}
+#status[data-phase=error],#status[data-phase=closed]{color:#f9cca4}
+@media (prefers-reduced-motion:reduce){#status[data-phase=sending]::after{animation:none;background-position:50% 0}}
+@media (max-height:660px){body{padding-block:16px}.sprig{transform:scale(.62) rotate(-8deg);transform-origin:right bottom;margin-top:-17px}section{padding:18px}label{margin-top:14px}textarea{padding:10px;height:94px}}
+@media (max-width:355px){body{padding-inline:12px}header{font-size:20px}time{font-size:14px;padding:3px 8px}section{padding-inline:16px}}
 [hidden]{display:none!important}
