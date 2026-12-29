@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#10131f;color:#f5eee4;--mint:#9ae3c8}
+body{margin:0;min-height:100vh;padding:clamp(20px,7vh,80px) 20px 36px;background:radial-gradient(ellipse at 92% 6%,#20413f99,transparent 58%),radial-gradient(ellipse at 2% 92%,#3b274490,transparent 58%)}
+main{width:min(100%,440px);margin:auto}
+header{display:flex;align-items:center;font:23px Georgia,serif;letter-spacing:1px}
+.star{color:#f5c990;font-size:26px;margin-right:10px}
+time{margin-left:auto;font:600 16px system-ui;font-variant-numeric:tabular-nums;color:var(--mint)}
+.sprig{position:relative;margin:14px 0 0 auto;width:142px;height:54px;border-bottom:1px solid #caaf81;border-radius:0 0 100%;transform:rotate(-9deg) translateY(3px);pointer-events:none}
+i{position:absolute;background:linear-gradient(155deg,#a4dfb9,#4a9481);border-radius:100% 0;width:23px;height:12px}
+i:nth-child(1){top:40px;left:14px;transform:rotate(41deg)}
+i:nth-child(2){top:32px;left:42px;transform:rotate(-19deg)}
+i:nth-child(3){top:33px;left:71px;transform:rotate(25deg)}
+i:nth-child(4){top:13px;left:86px;transform:rotate(-46deg)}
+i:nth-child(5){top:8px;left:127px;transform:rotate(-6deg)}
+section{padding:clamp(20px,6vw,32px);border:1px solid #4b585b;border-radius:24px 6px;background:#171d29ed;box-shadow:0 24px 80px #04061255}
+h1{font:normal clamp(27px,7.5vw,36px)/1.16 Georgia,serif;margin:0 0 16px}
+p{margin:0;color:#d0dbe1}
+label{display:block;color:var(--mint);margin:24px 0 8px;font-size:14px}
+textarea,button{display:block;width:100%;font:inherit;border-radius:12px}
+textarea{background:#0d131e;color:#f5eee4;border:1px solid #58666e;resize:vertical;padding:14px}
+textarea:focus,button:focus-visible{outline:2px solid #f5c990;outline-offset:3px}
+button{border:none;margin-top:16px;padding:14px;background:var(--mint);color:#15292b;font-weight:650;cursor:pointer}
+button:disabled{background:#283542;color:#a0b0bb;cursor:default}
+footer{padding:20px 6px;font-size:13px;color:#b1bfcb}
+[hidden]{display:none!important}
